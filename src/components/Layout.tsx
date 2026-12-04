@@ -32,7 +32,7 @@ export default function Layout({ children, overlayHeader = false }: { children: 
     <div className="min-h-screen bg-surface text-dark">
       {/* ── TOPBAR ───────────────────────────────────────── */}
       <div className={overlayHeader ? 'fixed top-0 inset-x-0 z-50' : 'contents'}>
-      <div className={`bg-dark text-white text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] font-condensed font-600 ${overlayHeader && scrolled ? 'hidden' : ''}`}>
+      <div className={`bg-dark text-white text-xs md:text-[10px] sm:text-xs text-center py-2 tracking-[0.2em] font-condensed font-600 ${overlayHeader && scrolled ? 'hidden' : ''}`}>
         <span className="hidden sm:inline">LIVRAISON GRATUITE DÈS 150€ · 3X SANS FRAIS · RETOURS SOUS 30 JOURS</span>
         <span className="sm:hidden">LIVRAISON OFFERTE · 3X SANS FRAIS · 30J RETOURS</span>
       </div>
@@ -50,7 +50,7 @@ export default function Layout({ children, overlayHeader = false }: { children: 
               URBX
             </span>
             <Bolt size={12} className="text-lime -mt-2" />
-            <span className="font-condensed text-[9px] tracking-widest text-gray-500 ml-1 hidden md:block self-end mb-0.5">
+            <span className="font-condensed text-xs md:text-[9px] tracking-widest text-gray-500 ml-1 hidden md:block self-end mb-0.5">
               MOBILITÉ URBAINE
             </span>
           </Link>
@@ -80,7 +80,7 @@ export default function Layout({ children, overlayHeader = false }: { children: 
               <Cart size={20} />
               {cartCount > 0 && (
                 <span
-                  className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold text-dark"
+                  className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full text-xs md:text-[10px] flex items-center justify-center font-bold text-dark"
                   style={{ backgroundColor: LIME }}
                 >
                   {cartCount}
@@ -242,15 +242,19 @@ export default function Layout({ children, overlayHeader = false }: { children: 
                 Recevez nos nouveautés et offres exclusives.
               </p>
               <form className="flex" onSubmit={(e) => e.preventDefault()}>
+                <label htmlFor="footer-newsletter" className="sr-only">Votre e-mail</label>
                 <input
+                  id="footer-newsletter"
                   type="email"
+                  autoComplete="email"
+                  inputMode="email"
                   placeholder="Votre e-mail"
-                  className="flex-1 min-w-0 bg-white/5 border border-white/10 px-3 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-lime transition-colors"
+                  className="flex-1 min-w-0 min-h-[44px] bg-white/5 border border-white/10 px-3 py-2.5 text-base sm:text-xs text-white placeholder-gray-500 focus:outline-none focus:border-lime transition-colors"
                 />
                 <button
                   type="submit"
                   aria-label="S'inscrire"
-                  className="w-10 flex items-center justify-center flex-shrink-0 transition-all hover:brightness-110"
+                  className="w-11 min-h-[44px] flex items-center justify-center flex-shrink-0 transition-all hover:brightness-110"
                   style={{ backgroundColor: LIME }}
                 >
                   <ArrowRight size={14} className="text-dark" />
@@ -260,12 +264,18 @@ export default function Layout({ children, overlayHeader = false }: { children: 
           </div>
 
           <div className="border-t border-white/10 pt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-gray-500 text-[11px]">
+            <p className="text-gray-500 text-xs md:text-[11px]">
               © URBX – Tous droits réservés 2026
+            </p>
+            <p className="text-gray-400 text-xs md:text-[11px]">
+              Site développé par{' '}
+              <a href="https://neuraweb.fr" target="_blank" rel="noopener noreferrer" className="inline-block py-2 underline hover:text-lime transition-colors">
+                Neuraweb
+              </a>
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               {['Mentions légales', 'CGV', 'Politique de confidentialité', 'FR'].map((item) => (
-                <a key={item} href="#" onClick={(e) => e.preventDefault()} className="text-gray-500 text-[11px] hover:text-lime transition-colors">
+                <a key={item} href="#" onClick={(e) => e.preventDefault()} className="text-gray-500 text-xs md:text-[11px] hover:text-lime transition-colors">
                   {item}
                 </a>
               ))}

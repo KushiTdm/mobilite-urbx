@@ -56,9 +56,12 @@ export default function Home() {
         yPercent: -20, ease: 'none',
         scrollTrigger: { trigger: '.payment-section', start: 'top bottom', end: 'bottom top', scrub: true },
       });
-      gsap.utils.toArray<HTMLElement>('.marquee-track').forEach((track) => {
-        gsap.to(track, { x: -track.scrollWidth / 2, duration: 24, ease: 'none', repeat: -1 });
-      });
+      // Bandeau décoratif : immobile si l'utilisateur limite les animations.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.utils.toArray<HTMLElement>('.marquee-track').forEach((track) => {
+          gsap.to(track, { x: -track.scrollWidth / 2, duration: 24, ease: 'none', repeat: -1 });
+        });
+      }
     },
     { scope: mainRef }
   );
@@ -77,7 +80,7 @@ export default function Home() {
       {/* ── HERO (100vh, vidéo) ─────────────────────────── */}
       <section className="hero relative bg-dark overflow-hidden h-[100svh] min-h-[560px] flex items-center">
         <video
-          className="hero-video absolute inset-0 w-full h-full object-cover"
+          className="hero-video absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-center"
           src={IMG.heroVideo}
           poster={IMG.heroPoster}
           autoPlay
@@ -87,13 +90,13 @@ export default function Home() {
           preload="auto"
           aria-hidden
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-dark/85 via-dark/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-dark/55 via-dark/25 to-transparent md:from-dark/85 md:via-dark/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-dark/30" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-24 pb-28 sm:pb-32">
           <div className="max-w-2xl">
             <div
-              className="hero-eyebrow inline-block px-3 py-1 text-[10px] font-condensed font-700 tracking-[0.22em] uppercase mb-5 sm:mb-6"
+              className="hero-eyebrow inline-block px-3 py-1 text-xs md:text-[10px] font-condensed font-700 tracking-[0.22em] uppercase mb-5 sm:mb-6"
               style={{ backgroundColor: LIME, color: '#0a0a0a' }}
             >
               LA BOUTIQUE DE LA MOBILITÉ URBAINE
@@ -134,7 +137,7 @@ export default function Home() {
                 <Icon size={20} className="text-lime flex-shrink-0" />
                 <div>
                   <p className="font-condensed font-700 text-white text-xs tracking-wide uppercase">{title}</p>
-                  <p className="text-gray-400 text-[11px]">{sub}</p>
+                  <p className="text-gray-400 text-xs md:text-[11px]">{sub}</p>
                 </div>
               </div>
             ))}
@@ -147,14 +150,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-10 gap-4 reveal">
             <div>
-              <p className="font-condensed text-xs tracking-[0.25em] text-gray-400 uppercase mb-2">Explorer</p>
+              <p className="font-condensed text-xs tracking-[0.25em] text-gray-600 uppercase mb-2">Explorer</p>
               <h2 className="font-condensed font-900 text-dark uppercase text-4xl sm:text-6xl leading-[0.9]">
                 NOTRE<br />SÉLECTION
               </h2>
             </div>
             <Link
               to="/produits"
-              className="self-start sm:self-end flex items-center gap-2 font-condensed font-700 text-xs tracking-widest uppercase border-b-2 border-dark hover:border-lime hover:text-lime transition-colors pb-1"
+              className="self-start sm:self-end flex items-center gap-2 py-2.5 font-condensed font-700 text-xs tracking-widest uppercase border-b-2 border-dark hover:border-lime hover:text-lime transition-colors pb-1"
             >
               VOIR LA BOUTIQUE
               <ArrowRight size={14} />
@@ -180,7 +183,7 @@ export default function Home() {
                 <div className="relative z-10 p-4 sm:p-5 flex items-end justify-between">
                   <div>
                     <span
-                      className="inline-block text-[9px] font-condensed font-700 tracking-widest uppercase px-2 py-0.5 mb-2"
+                      className="inline-block text-xs md:text-[9px] font-condensed font-700 tracking-widest uppercase px-2 py-0.5 mb-2"
                       style={{ backgroundColor: LIME, color: '#0a0a0a' }}
                     >
                       {c.tag}
@@ -205,7 +208,7 @@ export default function Home() {
       {/* ── BRANDS MARQUEE ───────────────────────────────── */}
       <section id="marques" className="py-12 sm:py-14 bg-dark overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-7">
-          <p className="font-condensed text-xs tracking-[0.25em] text-gray-500 uppercase text-center">
+          <p className="font-condensed text-xs tracking-[0.25em] text-gray-400 uppercase text-center">
             Nos marques partenaires
           </p>
         </div>
@@ -214,7 +217,7 @@ export default function Home() {
             {[...brands, ...brands].map((brand, i) => (
               <span
                 key={i}
-                className="font-condensed font-900 text-2xl sm:text-3xl tracking-widest uppercase flex-shrink-0 text-gray-600 hover:text-lime transition-colors cursor-default"
+                className="font-condensed font-900 text-2xl sm:text-3xl tracking-widest uppercase flex-shrink-0 text-gray-500 hover:text-lime transition-colors cursor-default"
               >
                 {brand}
               </span>
@@ -227,14 +230,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-10 gap-4 reveal">
             <div>
-              <p className="font-condensed text-xs tracking-[0.25em] text-gray-400 uppercase mb-2">Sélection</p>
+              <p className="font-condensed text-xs tracking-[0.25em] text-gray-600 uppercase mb-2">Sélection</p>
               <h2 className="font-condensed font-900 text-dark uppercase text-4xl sm:text-5xl lg:text-6xl leading-[0.9]">
                 COUPS DE<br />COEUR
               </h2>
             </div>
             <Link
               to="/produits"
-              className="self-start sm:self-end flex items-center gap-2 font-condensed font-700 text-xs tracking-widest uppercase border-b-2 border-dark hover:border-lime hover:text-lime transition-colors pb-1"
+              className="self-start sm:self-end flex items-center gap-2 py-2.5 font-condensed font-700 text-xs tracking-widest uppercase border-b-2 border-dark hover:border-lime hover:text-lime transition-colors pb-1"
             >
               TOUS LES PRODUITS
               <ArrowRight size={14} />
@@ -255,7 +258,7 @@ export default function Home() {
                   />
                   {p.badge && (
                     <span
-                      className="absolute top-3 left-3 text-[9px] font-condensed font-700 tracking-widest uppercase px-2 py-0.5"
+                      className="absolute top-3 left-3 text-xs md:text-[9px] font-condensed font-700 tracking-widest uppercase px-2 py-0.5"
                       style={{ backgroundColor: LIME, color: '#0a0a0a' }}
                     >
                       {p.badge}
@@ -270,7 +273,7 @@ export default function Home() {
                   </button>
                 </div>
                 <div className="p-4">
-                  <p className="font-condensed text-[10px] tracking-widest text-gray-400 uppercase mb-1">{p.brand}</p>
+                  <p className="font-condensed text-xs md:text-[10px] tracking-widest text-gray-400 uppercase mb-1">{p.brand}</p>
                   <h3 className="font-condensed font-700 text-dark text-base leading-tight mb-2 truncate">{p.name}</h3>
                   <div className="flex items-center gap-1 mb-3">
                     {[...Array(5)].map((_, i) => (
@@ -281,7 +284,7 @@ export default function Home() {
                         className={i < Math.floor(p.rating) ? 'text-lime' : 'text-gray-300'}
                       />
                     ))}
-                    <span className="text-[10px] text-gray-400 ml-1">({p.reviews})</span>
+                    <span className="text-xs md:text-[10px] text-gray-400 ml-1">({p.reviews})</span>
                   </div>
                   <div className="flex items-baseline gap-2">
                     <span className="font-condensed font-800 text-dark text-xl">{p.price} €</span>
@@ -423,13 +426,17 @@ export default function Home() {
             </div>
           ) : (
             <form onSubmit={handleNewsletterSubmit} className="flex max-w-md mx-auto">
+              <label htmlFor="home-newsletter" className="sr-only">Votre adresse email</label>
               <input
+                id="home-newsletter"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Votre adresse email"
                 required
-                className="flex-1 min-w-0 px-4 sm:px-5 py-3.5 sm:py-4 text-sm border border-gray-300 bg-white focus:outline-none focus:border-lime transition-colors"
+                className="flex-1 min-w-0 px-4 sm:px-5 py-3.5 sm:py-4 text-base sm:text-sm border border-gray-300 bg-white focus:outline-none focus:border-lime transition-colors"
               />
               <button
                 type="submit"

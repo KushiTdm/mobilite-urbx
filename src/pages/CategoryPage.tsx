@@ -30,7 +30,7 @@ export default function CategoryPage({ categoryId }: { categoryId?: CategoryId }
         <img src={cover} alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-dark/30" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-          <nav className="flex items-center gap-1.5 font-condensed text-[11px] tracking-widest uppercase text-gray-400 mb-6">
+          <nav className="flex items-center gap-1.5 font-condensed text-xs md:text-[11px] tracking-widest uppercase text-gray-400 mb-6">
             <Link to="/" className="hover:text-lime">Accueil</Link>
             <ChevronRight size={12} />
             <Link to="/produits" className="hover:text-lime">Boutique</Link>
@@ -59,7 +59,7 @@ export default function CategoryPage({ categoryId }: { categoryId?: CategoryId }
                   <Link
                     key={c.id ?? 'all'}
                     to={c.id ? `/${c.id}` : '/produits'}
-                    className={`font-condensed font-700 text-[11px] tracking-widest uppercase px-3.5 py-2 border transition-colors ${
+                    className={`font-condensed font-700 text-xs md:text-[11px] tracking-widest uppercase px-3.5 py-2 border transition-colors ${
                       active ? 'text-dark border-transparent' : 'text-dark border-gray-300 hover:border-dark'
                     }`}
                     style={active ? { backgroundColor: LIME } : undefined}

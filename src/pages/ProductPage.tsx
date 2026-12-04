@@ -19,7 +19,7 @@ export default function ProductPage({ id }: { id: string }) {
     <Layout>
       <section className="bg-white py-8 sm:py-12" key={product.id}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <nav className="flex flex-wrap items-center gap-1.5 font-condensed text-[11px] tracking-widest uppercase text-gray-400 mb-6">
+          <nav className="flex flex-wrap items-center gap-1.5 font-condensed text-xs md:text-[11px] tracking-widest uppercase text-gray-400 mb-6">
             <Link to="/" className="hover:text-dark">Accueil</Link>
             <ChevronRight size={12} />
             <Link to={`/${category.id}`} className="hover:text-dark">{category.plural}</Link>
@@ -33,7 +33,7 @@ export default function ProductPage({ id }: { id: string }) {
                 <img src={product.gallery[active]} alt={product.name} className="w-full h-full object-cover" />
                 {product.badge && (
                   <span
-                    className="absolute top-4 left-4 text-[10px] font-condensed font-700 tracking-widest uppercase px-2.5 py-1"
+                    className="absolute top-4 left-4 text-xs md:text-[10px] font-condensed font-700 tracking-widest uppercase px-2.5 py-1"
                     style={{ backgroundColor: LIME, color: '#0a0a0a' }}
                   >
                     {product.badge}
@@ -59,7 +59,7 @@ export default function ProductPage({ id }: { id: string }) {
             </div>
 
             <div>
-              <p className="font-condensed text-xs tracking-[0.25em] text-gray-400 uppercase mb-2">{product.brand}</p>
+              <p className="font-condensed text-xs tracking-[0.25em] text-gray-600 uppercase mb-2">{product.brand}</p>
               <h1 className="font-condensed font-900 text-dark uppercase text-4xl sm:text-5xl leading-[0.95] mb-4">
                 {product.name}
               </h1>
@@ -101,7 +101,7 @@ export default function ProductPage({ id }: { id: string }) {
                 ].map(({ icon: Icon, t }) => (
                   <div key={t} className="flex flex-col items-center text-center gap-2 py-3" style={{ border: `1px solid ${LIME}` }}>
                     <Icon size={18} className="text-dark" />
-                    <span className="font-condensed text-[11px] tracking-widest uppercase">{t}</span>
+                    <span className="font-condensed text-xs md:text-[11px] tracking-widest uppercase">{t}</span>
                   </div>
                 ))}
               </div>

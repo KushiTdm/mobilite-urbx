@@ -164,3 +164,21 @@ img {
   .header-overlay > div:first-child .text-dark,
   .header-overlay > div:first-child .nav-link { color: #fff; }
 }
+
+
+/* Mobile hardening (audit mobile-audit, 30 oct. 2026) */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+.min-h-screen { min-height: 100vh; min-height: 100svh; }
+.h-screen { height: 100vh; height: 100svh; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* Plein écran mobile : 100vh = 747px sur Chrome Android (barre rétractée) pour 691px
+   visibles au chargement. svh = hauteur réellement visible. */
+@supports (height: 100svh) {
+  .min-h-screen { min-height: 100svh; }
+  .h-screen { height: 100svh; }
+}
