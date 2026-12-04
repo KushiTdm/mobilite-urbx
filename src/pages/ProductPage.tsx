@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { addToCart, priceOf, stockOf, useShop } from '../shop';
 import Layout, { LIME } from '../components/Layout';
 import ProductCard from '../components/ProductCard';
 import { Link } from '../router';
@@ -9,10 +10,12 @@ import NotFound from './NotFound';
 export default function ProductPage({ id }: { id: string }) {
   const product = getProduct(id);
   const [active, setActive] = useState(0);
-  const [added, setAdded] = useState(false);
+  const { lines } = useShop();
   if (!product) return <NotFound />;
 
   const category = getCategory(product.category)!;
+  const stock = stockOf(product.id);
+  const maxed = stock !== null && (lines[product.id] ?? 0) >= stock;
   const related = PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
 
   return (
@@ -70,19 +73,21 @@ export default function ProductPage({ id }: { id: string }) {
                 <span className="text-xs text-gray-500 ml-2">{product.rating} · {product.reviews} avis</span>
               </div>
               <div className="flex items-baseline gap-3 mb-6">
-                <span className="font-condensed font-800 text-dark text-4xl">{product.price} €</span>
+                <span className="font-condensed font-800 text-dark text-4xl">{priceOf(product.id)} €</span>
                 {product.oldPrice && <span className="font-condensed text-gray-400 text-xl line-through">{product.oldPrice} €</span>}
               </div>
               <p className="text-gray-600 leading-relaxed mb-6 max-w-lg">{product.description}</p>
 
               <button
-                onClick={() => setAdded(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 font-condensed font-700 text-sm tracking-widest uppercase text-dark transition-all hover:brightness-105 mb-8"
+                onClick={() => addToCart(product.id)}
+                disabled={maxed}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 font-condensed font-700 text-sm tracking-widest uppercase text-dark transition-all hover:brightness-105 mb-3 disabled:opacity-50"
                 style={{ backgroundColor: LIME }}
               >
                 <Cart size={18} />
-                {added ? 'AJOUTÉ AU PANIER' : 'AJOUTER AU PANIER'}
+                {stock === 0 ? 'RUPTURE DE STOCK' : maxed ? 'STOCK MAXIMUM AU PANIER' : 'AJOUTER AU PANIER'}
               </button>
+              <p className="text-sm text-gray-600 mb-8 min-h-[20px]" aria-live="polite">{stock === null ? '' : stock === 0 ? 'Bientôt de retour.' : stock <= 3 ? `Plus que ${stock} en stock.` : 'En stock.'}</p>
 
               <dl className="border-t border-gray-200 mb-8">
                 {product.specs.map((s) => (

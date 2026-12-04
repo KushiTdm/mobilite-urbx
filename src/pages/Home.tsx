@@ -1,3 +1,4 @@
+import { addToCart } from '../shop';
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -265,8 +266,10 @@ export default function Home() {
                     </span>
                   )}
                   <button
+                    type="button"
+                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(p.id); }}
                     aria-label="Ajouter au panier"
-                    className="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300"
+                    className="absolute bottom-3 right-3 w-10 h-10 flex items-center justify-center md:opacity-0 group-hover:opacity-100 md:translate-y-2 group-hover:translate-y-0 transition-all duration-300"
                     style={{ backgroundColor: LIME }}
                   >
                     <Cart size={16} className="text-dark" />

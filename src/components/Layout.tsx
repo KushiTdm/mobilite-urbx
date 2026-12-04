@@ -6,6 +6,9 @@ import {
   Truck, Card, Headset, Helmet, Instagram, Youtube, Facebook, TikTok, Play,
 } from './Icons';
 
+import CartDrawer from './CartDrawer';
+import { openCart, useShop } from '../shop';
+
 export const LIME = '#c5f50a';
 
 const navItems = [
@@ -20,7 +23,7 @@ const navItems = [
 export default function Layout({ children, overlayHeader = false }: { children: ReactNode; overlayHeader?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [cartCount] = useState(0);
+  const { count: cartCount } = useShop();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -76,7 +79,7 @@ export default function Layout({ children, overlayHeader = false }: { children: 
             <button aria-label="Compte" className="hidden sm:block text-dark hover:text-lime transition-colors p-1">
               <User size={20} />
             </button>
-            <button aria-label="Panier" className="relative text-dark hover:text-lime transition-colors p-1">
+            <button aria-label="Panier" onClick={() => openCart(true)} className="relative text-dark hover:text-lime transition-colors p-1">
               <Cart size={20} />
               {cartCount > 0 && (
                 <span
@@ -283,6 +286,8 @@ export default function Layout({ children, overlayHeader = false }: { children: 
           </div>
         </div>
       </footer>
+
+      <CartDrawer />
 
       <button
         aria-label="Retour en haut"
